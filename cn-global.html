@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeyBene 方案 2 · 国内版 &amp; 海外版全流程预览</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09090c;
+      color: #f4f4f5;
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .page { max-width: 1220px; margin: 0 auto; padding: 26px 20px 72px; }
+    .top-hdr {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #222229; margin-bottom: 20px;
+    }
+    .top-hdr h1 { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; color: #fafafa; }
+    .top-hdr p { font-size: 13px; color: #9f9fa9; margin-top: 7px; line-height: 1.6; max-width: 760px; }
+    .top-hdr strong { color: #f4f4f5; }
+    .dot-indicator {
+      width: 10px; height: 10px; border-radius: 99px; background: #FCEA30;
+      box-shadow: 0 0 12px rgba(252, 234, 48, 0.78); display: inline-block; flex-shrink: 0;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none;
+      border: 1px solid #2e2e38; background: #131318; color: #a1a1aa; cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { color: #ffffff; border-color: #4b4b59; }
+    .nav-btn.active { background: #FCEA30; color: #09090b; border-color: #FCEA30; }
+
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 18px; background: #141419; border: 1px solid #25252f;
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 28px;
+    }
+    .grp { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .lbl { font-size: 12px; color: #90909b; margin-right: 2px; }
+    .pill {
+      padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      border: 1px solid #32323d; background: transparent; color: #b4b4be; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: #545464; color: #ffffff; }
+    .pill.active { background: #FCEA30; color: #09090b; border-color: #FCEA30; font-weight: 600; }
+
+    .sec-wrap { margin-bottom: 48px; }
+    .sec-hdr {
+      display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: #fafafa;
+      padding-bottom: 12px; border-bottom: 1px solid #222229; margin-bottom: 22px;
+    }
+    .sec-dot { width: 8px; height: 8px; border-radius: 99px; background: #FCEA30; }
+
+    .grid3 {
+      display: grid; grid-template-columns: repeat(3, minmax(332px, 1fr));
+      gap: 28px; justify-items: center;
+    }
+    @media (max-width: 1120px) { .grid3 { grid-template-columns: repeat(auto-fit, minmax(336px, 1fr)); } }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 344px; }
+    .col-hdr { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .col-title { font-size: 14.5px; font-weight: 600; color: #fafafa; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: rgba(252, 234, 48, 0.14); color: #FCEA30; border: 1px solid rgba(252, 234, 48, 0.32);
+    }
+    .badge.subtle { background: rgba(255, 255, 255, 0.06); color: #a1a1aa; border-color: rgba(255, 255, 255, 0.12); }
+    .note {
+      width: 100%; background: #141419; border: 1px solid #25252f; border-radius: 12px;
+      padding: 11px 13px; font-size: 12.5px; line-height: 1.58; color: #a1a1aa;
+    }
+    .note code { color: #e4e4e7; font-size: 11.5px; }
+
+    /* Phone Chrome & Pure-Black Screen */
+    .phone-frame {
+      width: 344px; height: 742px; border-radius: 48px; background: #000000;
+      border: 6px solid #222228;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      position: relative; overflow: hidden; color: #ffffff; user-select: none;
+    }
+    .island {
+      width: 98px; height: 26px; border-radius: 999px; background: #08080a;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 30;
+    }
+    .status-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 44px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.88); z-index: 25; pointer-events: none;
+    }
+    .brand-mark { position: absolute; top: 50px; left: 22px; z-index: 22; pointer-events: none; }
+    .lang-pill {
+      position: absolute; top: 52px; right: 20px; z-index: 25; height: 26px; padding: 0 9px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.78); font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .lang-pill:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .phone-body {
+      height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 64px 24px 26px; position: relative;
+    }
+    .hero-wrap { position: relative; width: 332px; margin: 0 -24px; flex-shrink: 0; }
+    .scene-cv { width: 332px; display: block; cursor: pointer; }
+    .form-area { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 10; }
+    .form-area.tight { gap: 8.5px; }
+    .rel { position: relative; display: flex; align-items: center; }
+    .inp {
+      width: 100%; height: 46px; border-radius: 13px; background: #0d0d10;
+      border: 1px solid rgba(255, 255, 255, 0.13); color: #ffffff; font-size: 13.5px;
+      padding: 0 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .inp.sm { height: 43px; border-radius: 12px; font-size: 13px; }
+    .inp::placeholder { color: rgba(255, 255, 255, 0.42); }
+    .inp:focus { border-color: rgba(252, 234, 48, 0.82); box-shadow: 0 0 0 3px rgba(252, 234, 48, 0.10); }
+    .inp.has-pw { padding-right: 42px; }
+    .inp.has-phone { padding-left: 56px; padding-right: 92px; }
+    .phone-prefix {
+      position: absolute; left: 14px; font-size: 13px; color: rgba(255, 255, 255, 0.74);
+      display: flex; align-items: center; gap: 8px; pointer-events: none;
+    }
+    .phone-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.16); }
+    .send-btn {
+      position: absolute; right: 12px; font-size: 11.5px; font-weight: 600;
+      background: none; border: none; cursor: pointer; white-space: nowrap;
+    }
+    .eye-btn {
+      position: absolute; right: 11px; background: none; border: none; padding: 4px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .status-toast {
+      padding: 7px 11px; border-radius: 10px; font-size: 11.5px;
+      background: rgba(252, 234, 48, 0.09); border: 1px solid rgba(252, 234, 48, 0.26); color: #FCEA30;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .hint-txt { font-size: 11px; color: rgba(255, 255, 255, 0.42); margin-top: -4px; padding-left: 3px; }
+    .link-row { display: flex; justify-content: flex-end; margin-top: -2px; margin-bottom: 2px; }
+    .muted-link { font-size: 12px; color: rgba(255, 255, 255, 0.56); background: none; border: none; cursor: pointer; }
+    .muted-link:hover { color: rgba(255, 255, 255, 0.88); }
+    .btn-y {
+      width: 100%; height: 48px; border-radius: 14px; background: #FCEA30; color: #09090b;
+      font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: transform 0.12s ease;
+    }
+    .btn-y.sm { height: 45px; border-radius: 13px; font-size: 14.5px; }
+    .btn-y:active { transform: scale(0.985); }
+    .or-row {
+      display: flex; align-items: center; gap: 12px; margin: 4px 0 2px;
+      font-size: 11.5px; color: rgba(255, 255, 255, 0.46);
+    }
+    .or-line { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.14); }
+    .oauth-icons { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 2px; }
+    .oauth-tile {
+      width: 46px; height: 46px; border-radius: 13px; background: #1c1c21;
+      border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .oauth-tile:hover { background: #26262d; border-color: rgba(255, 255, 255, 0.24); }
+    .oauth-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+    .oauth-btn-w {
+      height: 42px; border-radius: 12px; background: #ffffff; color: #09090b; border: none;
+      font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+    }
+    .oauth-btn-d {
+      height: 42px; border-radius: 12px; background: #141418; border: 1px solid rgba(255, 255, 255, 0.14); color: #ffffff;
+      font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+    }
+    .footer-row { text-align: center; font-size: 12.5px; color: rgba(255, 255, 255, 0.50); margin-top: 4px; }
+    .footer-row span { color: #FCEA30; font-weight: 600; margin-left: 4px; cursor: pointer; }
+    .legal-row { text-align: center; font-size: 10.5px; color: rgba(255, 255, 255, 0.30); margin-top: 2px; line-height: 1.4; }
+    .sub-heading { font-size: 15px; font-weight: 600; color: #ffffff; margin-bottom: -2px; }
+    .sub-desc { font-size: 12px; color: rgba(255, 255, 255, 0.48); line-height: 1.45; margin-bottom: 4px; }
+    .home-bar {
+      width: 118px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.28);
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 30;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-hdr">
+      <div>
+        <h1><span class="dot-indicator"></span>方案 2（微弧星轨 + 双向回声握手）· 国内版 &amp; 海外版全流程</h1>
+        <p>
+          完整展示 <strong>国内版（China：密码登录 / 验证码登录 / 注册）</strong> 与 <strong>海外版（Global：邮箱登录 / 注册 / 找回密码）</strong>。上方 Bene 微弧双向回声场景根据表单字段数自动等比收紧，点击任意头像、眼睛图标、发送验证码均可实时体验交互。
+        </p>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn active" href="./cn-global.html">方案 2 · 国内/海外全流程</a>
+        <a class="nav-btn" href="./index.html">← 返回动效方案对比</a>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="grp">
+        <span class="lbl">界面语言</span>
+        <button id="btn-lang-en" class="pill active" onclick="setLang('en')">English</button>
+        <button id="btn-lang-zh" class="pill" onclick="setLang('zh')">简体中文</button>
+      </div>
+      <div class="grp">
+        <span class="lbl">国内版验证码态</span>
+        <button id="btn-sent-on" class="pill active" onclick="setCodeSent(true)">已发送（展开验证码框）</button>
+        <button id="btn-sent-off" class="pill" onclick="setCodeSent(false)">未发送</button>
+      </div>
+      <div class="grp">
+        <span class="lbl">海外版第三方登录</span>
+        <button id="btn-oa-icon" class="pill active" onclick="setOAuthStyle('icons')">图标方块（贴近原UI）</button>
+        <button id="btn-oa-pill" class="pill" onclick="setOAuthStyle('pills')">双宽按钮</button>
+      </div>
+      <div class="grp">
+        <button id="btn-legal" class="pill active" onclick="toggleLegal()">底部协议文案：开</button>
+      </div>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="sec-hdr"><span class="sec-dot"></span><span>一、国内版（China Build · +86 手机号 / 用户名密码 / 短信验证码）</span></div>
+      <div class="grid3">
+        <div class="col">
+          <div class="col-hdr"><div class="col-title">1. 国内版 · 密码登录 <span class="badge">默认首屏</span></div></div>
+          <div class="phone-frame" id="phone-cn-pwd"></div>
+          <div class="note">标准大画幅微弧双向回声场景（<code>Hero 362px</code>），支持用户名/手机号+密码登录，聚焦密码框 Bene 闭眼、点小眼睛显示明文时恢复睁眼。</div>
+        </div>
+        <div class="col">
+          <div class="col-hdr"><div class="col-title">2. 国内版 · 验证码登录 <span class="badge subtle">+86 SMS</span></div></div>
+          <div class="phone-frame" id="phone-cn-code"></div>
+          <div class="note"><code>+86</code> 与手机号间加极细分隔线；点击 <code>Send code / Resend</code> 可切换未发送与已发送态，展开星光黄确认条与验证码输入框。</div>
+        </div>
+        <div class="col">
+          <div class="col-hdr"><div class="col-title">3. 国内版 · 注册账号 <span class="badge subtle">自适应压缩 Hero</span></div></div>
+          <div class="phone-frame" id="phone-cn-signup"></div>
+          <div class="note">5 字段注册态时，上方 Bene 场景自动等比收紧至 <code>186px</code>（已发码）或 <code>228px</code>（未发码），4 头像依然完整呈现微弧双向回声。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="sec-hdr"><span class="sec-dot"></span><span>二、海外版（Global Build · Email + Apple / Google 快捷登录）</span></div>
+      <div class="grid3">
+        <div class="col">
+          <div class="col-hdr"><div class="col-title">1. 海外版 · 邮箱登录 <span class="badge">默认首屏</span></div></div>
+          <div class="phone-frame" id="phone-gb-signin"></div>
+          <div class="note">保留 <code>Email + Password + Forgot password?</code>，下方用 <code>Or</code> 极细分割线承接 Apple / Google 快捷登录，Hero 自动微调保持黄金留白。</div>
+        </div>
+        <div class="col">
+          <div class="col-hdr"><div class="col-title">2. 海外版 · 注册账号 <span class="badge subtle">Sign Up</span></div></div>
+          <div class="phone-frame" id="phone-gb-signup"></div>
+          <div class="note"><code>Name + Email + Password</code> 配合 Apple / Google 一键注册；Hero 温和收紧至 <code>258px</code>，视觉重心稳固统一。</div>
+        </div>
+        <div class="col">
+          <div class="col-hdr"><div class="col-title">3. 海外版 · 找回密码 <span class="badge subtle">Reset Password</span></div></div>
+          <div class="phone-frame" id="phone-gb-forgot"></div>
+          <div class="note">点击 <code>Forgot password?</code> 后的同画布轻切换态：保持上方 Bene 微弧陪伴场景不变，仅下方表单平滑切换为重设邮件发送流程。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const AVATAR_PACKED = {
+  w07: "a1332b1333c133392333a2c96b2db9c2322d243393322a3644b3643c3c97d3533e355494211a4c97b4c97c4c97d4211e432295322a5111b5b76c5c97d5222e533296333a6111b6432c6c97d6b86e62218787797222a7211b7643c7b86d7a86e7c97f79768864498111a8753b8eddc8eedd8432e8ca7f8b96g8ca8799768932299864a9c97b9eedc9cbad9b96e9533f9c97g9a86h9dba7a9768a2119ab97aacb9baeedcac97daa75eadb9fa975gaa85haca87b4328b5439bb96abcb9bbedccbc97db864ebca8fbdb9gb965hba867c9758c9759c975accb9bcba8cca86dcb96ec523fc753gcb97hc643icb977da758d6449da85adcbabdb96cdb86dd543ed522fd865gd865hdb96idb866eca87e9758eb969ea86aecbabeb97ceb86deb97ee422fe522ge653he864ieeee6fb977f9758fa869fb86af544bf976cfb96df754ef411ff412gf755hf8776gb967g7548gb869gb97ag211bg211cgb97dgb96eg411fg755gg755hg6546hb967h8648h2119h322ah312bh212ch211dh312eh211fh422gh877hh9885iaa96ia867i8648i3129i312ai312bi312ci312di312ei312fibaa5jcba6j9757j8768j3129j211aj312bj211cj312dj312ej422fj7566kb867k6448k3229k211ak312bk212ck312dk312ek422fk9776lb877l4228l3129l312al312bl212cl312dl312el4226mdba7m3128m3129m312am212bm211cm211dm312em3127n3228n3129n312an212bn211cn312dn312en312",
+  m01: "a1877b1111c1111d1ccc92998a2111b2a64c2a64d211193555a3110b3b86c3854d3100e3a99a4532b4a64c4a65d4a7555dba65d98a5eeeb5854c5b77d5eee56eba66eeeb6632c6743d686457ecb67eba97ddca7ccbb7b98c7a75d7dcbe7edd58a7578ddc88edc98ddca8ddcb8dcbd8ddce8eddf8eddg8eed49baa59cba69dcc79dcb89dcc99ddca9eddb9dccd9edde9eddf9eddg9ddch9fee4aba95acbb6adcb7addc8acba9adccaaddcbaddccaeefdaeddeaeddfaddcgaddchaddc4bba95bbaa6bddc7b9878bcbb9bdccabeddbbeddcbeefdbddcebeddfbddcgbdcbhbddc4cba95cbba6ccba7ca988cdcb9ccbaacddcbceddcceefdcddceceddfcddcgc987hcddc5dba96dbba7deee8dcba9ddccadddcbdeeecdeefddddcedddcfdddcgd654hdcbaidccb7ebba8ecba9edccaeddcbeeefceeeededcceeddcfebbagecbahedcb7fba98fcbb9fdcbafdccbfeeecfeeedfdccefddcffddcgfddchfdcc7gbaa8gccb9gdccagcbbbgeefcgddddgdcbegddcfgdccggdcc8hba99hccbahcbabheeecheeedhccbehccbfhccb8icba9icbaaidcbbieeeciddddiccbeiba98j4679j356aj356bj356cj345dj233ej5688k4679k467ak356bk356ck346dk356ek5688l4679l568al357bl333cl245dl356el5688m4679m457am367bmccccm345dm357em4677naab8n4569n467an468cn245dn457en467",
+  w01: "b0eefa1444b1222c1322d198892433a2333b2dbac2a87d2322e298883eee93333a3322b3a87c3dbad3dbae3332f3eee84ccc94322a4222b4c98c4a55d4dbae4222f4aa985bba95222a5211b5b86c5c98d5432e5221f5baa96222a6211b6853c6c96d6965e622287dcb97ba9a7cbab7eeec7dcbd7b98e7dcb78dcb88dcc98a98a8dccb8ca9c8eeed8ca9e8ba9f8dccg8ddc79dcb89dcb99987a9dcbb9dddc9eeed9ddce9edcf9cbag9dcb7adcb8adba9ab97aaca9baeeecaeeedadcaeadcbfadbagaedc7bca98bdcb9bdcbabdcbbbdbacbebadbecbebdbafbb98gbdcb7cca98cba99ccbaacda8bcca8cc964dcdccecddcfccbagcdcb7da988d9879d653ad754bdca9cdc97ddb86eddcbfdcbagdddc7eba88ea979eb97aecbabeeeecedddde543eeba9fea977fba98fcba9fdcbafcbabf456cf456dfdcaefdcbffdcbgfedd7gca98gcba9gcbaag346bg457cg456dg766egdcbfgdccggdcb7h4678h4559hdcbah456bh457ch456dh345ehdcbfhdcbghfee7i5788i5689i456ai356bi356ci455di356ei355fi6897j5788j5679j568aj568bj345cj356dj567ej568fj689gjddd7k5678k5679k578ak467bk356ck356dk467ek578fk689gkeee7l5788l5679l578al568bl456cl345dl467el567fl6897m5678m5679m578am568bmeddcm345dm467em567fm6897n4568n5679n578an567cn345dn567en567fn789",
+  m02: "b0ddda1554b1322c1222d1bbbe1eee92555a2332b2865c2da8d2544e222293877a3866b3a76c3864d3443a4b86b4a75c4b87d4da8e4da8a5eeeb5ca9c5d98d5eddb6a75c6c97d6ecbe6edd97ddca7988b7a86c7da8d7a87e798878ddd88edd98eeda8baab8777c8656d8656e8988f8eddg8999794448954599dcca9eedb9eedc9eedd9eede9eedf9aaag9dcc7aa988ab979ada8aa988ba767ca777da666ea878fadddgaeedhaccc6b5557b9768bb869bc98abdcabbedccbeeddbeedebeedfbaaagb666hbbaa6cda87cb968c7549ccbaacedcbceedcceeddceedeceedfc767gc988hcccb6db867db868db979d555ad767bda99cda99ddbaaed988fdba9gdb97hdc976eb977eca98e9879e988aeccbbeedcceedddeeedeeeddfe667ge976hec978fddc9faa9af888bf777cf666df777ef999ffeddgfc97hfc968g8779g555ag556bg666cg767dg767eg556fg777gga86hgda88heed9hedcahedcbhedcchedddhedcehbbafh666ghb878i8889i988aia99bia99cia99di666eiaaafiddcgida88jedc9jedcajeddbjedccjedcdjcbaejca8fjca8gjcb98kb979kb97akba7bkb97ckb97dkb96eka96fkca87leee8lcba9lba7alca8blb97cla86dla86elb97flca87mdcb8mca99mba7amb97bma97cm986dma86emb97fmca87nedc8ncb99nb97anba7bna96cna86dna96enb97fnca8"
+};
+const B36 = '0123456789abcdefghijklmnop', AVATAR_IMG = {};
+Object.keys(AVATAR_PACKED).forEach(k => {
+  const s = AVATAR_PACKED[k], sz = 160, off = document.createElement('canvas');
+  off.width = sz; off.height = sz;
+  const ctx = off.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, sz, sz);
+  const step = sz / 24, r = step * 0.455;
+  for (let i = 0; i < s.length; i += 5) {
+    ctx.fillStyle = '#' + s.slice(i + 2, i + 5);
+    ctx.beginPath(); ctx.arc((B36.indexOf(s[i]) + 0.5) * step, (B36.indexOf(s[i + 1]) + 0.5) * step, r, 0, Math.PI * 2); ctx.fill();
+  }
+  AVATAR_IMG[k] = off;
+});
+
+const ST = { lang: 'en', codeSent: true, oauthStyle: 'icons', showLegal: true };
+const T = {
+  en: {
+    user: 'Username or phone', email: 'Email', pw: 'Password', name: 'Name', username: 'Username',
+    usernameHint: 'Letters, numbers, ., - or _', phone: 'Phone number', send: 'Send code', resend: 'Resend 58s',
+    code: 'Verification code', codeSentMsg: 'Code sent to +86 138****8000',
+    useCode: 'Sign in with verification code', usePwd: 'Sign in with password', forgot: 'Forgot password?',
+    signIn: 'Sign In', signUp: 'Sign Up', or: 'Or', apple: 'Apple', google: 'Google',
+    noAcc: 'New to HeyBene?', reg: 'Sign up', hasAcc: 'Already have an account?', loginLink: 'Sign in',
+    legal: 'By continuing, you agree to Terms & Privacy Policy',
+    resetTitle: 'Reset password', resetDesc: 'Enter your email and we will send you a reset link.',
+    resetBtn: 'Send Reset Link', backLogin: 'Back to Sign in'
+  },
+  zh: {
+    user: '用户名或手机号', email: '邮箱地址', pw: '密码', name: '昵称', username: '用户名',
+    usernameHint: '支持字母、数字及 . - _', phone: '手机号', send: '获取验证码', resend: '58s 后重发',
+    code: '短信验证码', codeSentMsg: '验证码已发送至 +86 138****8000',
+    useCode: '使用手机验证码登录', usePwd: '使用密码登录', forgot: '忘记密码？',
+    signIn: '登录', signUp: '注册', or: '或', apple: 'Apple 登录', google: 'Google 登录',
+    noAcc: '还没有账号？', reg: '立即注册', hasAcc: '已有账号？', loginLink: '去登录',
+    legal: '继续即表示同意《用户协议》和《隐私政策》',
+    resetTitle: '找回密码', resetDesc: '输入你的注册邮箱，我们将发送密码重置链接。',
+    resetBtn: '发送重置邮件', backLogin: '返回登录'
+  }
+};
+
+function heyBeneMarkSvg() {
+  return `<svg width="46" height="32" viewBox="0 0 64 44" fill="none">
+    <text x="0" y="15" fill="#FFFFFF" font-family="Avenir Next, -apple-system, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.02em">Hey</text>
+    <text x="0" y="36" fill="#FFFFFF" font-family="Avenir Next, -apple-system, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.03em">Bene</text>
+    <circle cx="52.5" cy="21.5" r="1.4" fill="#FFFFFF" opacity="0.8"/>
+  </svg>`;
+}
+function eyeSvg(visible) {
+  const stroke = visible ? 'rgba(252,234,48,0.85)' : 'rgba(255,255,255,0.48)';
+  return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>`;
+}
+function appleSvg(fill) {
+  return `<svg width="18" height="18" viewBox="0 0 24 24" fill="${fill}"><path d="M16.365 12.69c-.022-2.164 1.768-3.208 1.849-3.258-1.011-1.478-2.582-1.674-3.137-1.696-1.32-.136-2.596.787-3.268.787-.684 0-1.716-.77-2.828-.748-1.442.022-2.783.852-3.524 2.152-1.518 2.63-.387 6.512 1.074 8.642.719 1.044 1.568 2.212 2.683 2.171 1.087-.044 1.494-.694 2.805-.694 1.3 0 1.676.694 2.815.67 1.168-.02 1.902-1.053 2.606-2.104.832-1.209 1.169-2.393 1.186-2.454-.026-.011-2.24-.86-2.261-3.468zM14.21 6.135c.588-.722.989-1.715.879-2.715-.851.036-1.902.578-2.509 1.286-.539.623-1.018 1.638-.893 2.612.954.073 1.93-.473 2.523-1.183z"/></svg>`;
+}
+function googleSvg() {
+  return `<svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.09v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.51z"/><path fill="#34A853" d="M12 22c2.76 0 5.08-.91 6.77-2.47l-3.3-2.56c-.91.61-2.08.98-3.47.98-2.67 0-4.93-1.8-5.74-4.22H2.85v2.64A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.26 13.73a6.03 6.03 0 0 1 0-3.46V7.63H2.85a10 10 0 0 0 0 8.74l3.41-2.64z"/><path fill="#EA4335" d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.07 3 14.76 2 12 2a10 10 0 0 0-9.15 5.63l3.41 2.64c.81-2.42 3.07-4.22 5.74-4.22z"/></svg>`;
+}
+
+const PHONES = [
+  { id: 'phone-cn-pwd',    cvId: 'cv-cn-pwd',    kind: 'cn-pwd' },
+  { id: 'phone-cn-code',   cvId: 'cv-cn-code',   kind: 'cn-code' },
+  { id: 'phone-cn-signup', cvId: 'cv-cn-signup', kind: 'cn-signup' },
+  { id: 'phone-gb-signin', cvId: 'cv-gb-signin', kind: 'gb-signin' },
+  { id: 'phone-gb-signup', cvId: 'cv-gb-signup', kind: 'gb-signup' },
+  { id: 'phone-gb-forgot', cvId: 'cv-gb-forgot', kind: 'gb-forgot' }
+];
+
+const SIMS = PHONES.map((_, i) => ({
+  slots: [{ age: -1 }, { age: -1 }, { age: (0.4 + i * 0.9) % 4.0 }, { age: (3.6 + i * 0.7) % 6.0 }],
+  spawnTimer: 2.5 + (i % 3) * 0.6,
+  nextOrderIdx: (2 + i) % 4,
+  expr: 'peaceful', exprTimer: 0, pwVisible: false, pwFocused: false,
+  gazeX: 0, gazeY: 0, heroH: 360
+}));
+
+function getHeroHeight(kind) {
+  const legalDeduct = ST.showLegal ? 14 : 0;
+  if (kind === 'cn-pwd') return 362 - legalDeduct;
+  if (kind === 'cn-code') return (ST.codeSent ? 292 : 368) - legalDeduct;
+  if (kind === 'cn-signup') return (ST.codeSent ? 186 : 228) - legalDeduct;
+  if (kind === 'gb-signin') return (ST.oauthStyle === 'icons' ? 306 : 310) - legalDeduct;
+  if (kind === 'gb-signup') return (ST.oauthStyle === 'icons' ? 258 : 262) - legalDeduct;
+  return 378 - legalDeduct;
+}
+
+function oauthHtml(c) {
+  const divider = `<div class="or-row"><span class="or-line"></span><span>${c.or}</span><span class="or-line"></span></div>`;
+  if (ST.oauthStyle === 'icons') {
+    return `${divider}<div class="oauth-icons">
+      <button type="button" class="oauth-tile" title="Apple">${appleSvg('#FFFFFF')}</button>
+      <button type="button" class="oauth-tile" title="Google">${googleSvg()}</button>
+    </div>`;
+  }
+  return `${divider}<div class="oauth-pills">
+    <button type="button" class="oauth-btn-w">${appleSvg('#09090b')}<span>${c.apple}</span></button>
+    <button type="button" class="oauth-btn-d">${googleSvg()}<span>${c.google}</span></button>
+  </div>`;
+}
+
+function phoneInputHtml(c, tight) {
+  const sm = tight ? ' sm' : '';
+  return `<div class="rel">
+    <span class="phone-prefix"><span>+86</span><span class="phone-sep"></span></span>
+    <input class="inp${sm} has-phone" type="tel" value="${ST.codeSent ? '138 0013 8000' : ''}" placeholder="${c.phone}" />
+    <button type="button" class="send-btn" style="color:${ST.codeSent ? 'rgba(255,255,255,0.45)' : '#FCEA30'};" onclick="setCodeSent(!ST.codeSent)">${ST.codeSent ? c.resend : c.send}</button>
+  </div>`;
+}
+
+function renderAllPhones() {
+  const c = T[ST.lang];
+  const dpr = Math.min(window.devicePixelRatio || 2, 3);
+  const legal = ST.showLegal ? `<div class="legal-row">${c.legal}</div>` : '';
+
+  PHONES.forEach((p, idx) => {
+    const heroH = getHeroHeight(p.kind);
+    SIMS[idx].heroH = heroH;
+    const isTight = p.kind === 'cn-signup' || p.kind === 'gb-signup';
+    let formHtml = '';
+
+    if (p.kind === 'cn-pwd') {
+      formHtml = `
+        <input class="inp" type="text" placeholder="${c.user}" />
+        <div class="rel">
+          <input id="pw-${idx}" class="inp has-pw" type="password" placeholder="${c.pw}" />
+          <button type="button" id="eye-${idx}" class="eye-btn" tabindex="-1">${eyeSvg(false)}</button>
+        </div>
+        <div class="link-row"><button type="button" class="muted-link">${c.useCode}</button></div>
+        <button type="button" id="btn-${idx}" class="btn-y">${c.signIn}</button>
+        <div class="footer-row">${c.noAcc}<span>${c.reg}</span></div>
+        ${legal}`;
+    } else if (p.kind === 'cn-code') {
+      formHtml = `
+        ${ST.codeSent ? `<div class="status-toast"><span>✓</span><span>${c.codeSentMsg}</span></div>` : ''}
+        ${phoneInputHtml(c, false)}
+        ${ST.codeSent ? `<input class="inp" inputmode="numeric" placeholder="${c.code}" />` : ''}
+        <div class="link-row"><button type="button" class="muted-link">${c.usePwd}</button></div>
+        <button type="button" id="btn-${idx}" class="btn-y">${c.signIn}</button>
+        <div class="footer-row">${c.noAcc}<span>${c.reg}</span></div>
+        ${legal}`;
+    } else if (p.kind === 'cn-signup') {
+      formHtml = `
+        <input class="inp sm" type="text" placeholder="${c.name}" />
+        <input class="inp sm" type="text" placeholder="${c.username}" />
+        <div class="hint-txt">${c.usernameHint}</div>
+        <div class="rel">
+          <input id="pw-${idx}" class="inp sm has-pw" type="password" placeholder="${c.pw}" />
+          <button type="button" id="eye-${idx}" class="eye-btn" tabindex="-1">${eyeSvg(false)}</button>
+        </div>
+        ${phoneInputHtml(c, true)}
+        ${ST.codeSent ? `<input class="inp sm" inputmode="numeric" placeholder="${c.code}" />` : ''}
+        <button type="button" id="btn-${idx}" class="btn-y sm" style="margin-top:2px;">${c.signUp}</button>
+        <div class="footer-row">${c.hasAcc}<span>${c.loginLink}</span></div>
+        ${legal}`;
+    } else if (p.kind === 'gb-signin') {
+      formHtml = `
+        <input class="inp" type="email" placeholder="${c.email}" />
+        <div class="rel">
+          <input id="pw-${idx}" class="inp has-pw" type="password" placeholder="${c.pw}" />
+          <button type="button" id="eye-${idx}" class="eye-btn" tabindex="-1">${eyeSvg(false)}</button>
+        </div>
+        <div class="link-row"><button type="button" class="muted-link">${c.forgot}</button></div>
+        <button type="button" id="btn-${idx}" class="btn-y">${c.signIn}</button>
+        ${oauthHtml(c)}
+        <div class="footer-row">${c.noAcc}<span>${c.reg}</span></div>
+        ${legal}`;
+    } else if (p.kind === 'gb-signup') {
+      formHtml = `
+        <input class="inp sm" type="text" placeholder="${c.name}" />
+        <input class="inp sm" type="email" placeholder="${c.email}" />
+        <div class="rel">
+          <input id="pw-${idx}" class="inp sm has-pw" type="password" placeholder="${c.pw}" />
+          <button type="button" id="eye-${idx}" class="eye-btn" tabindex="-1">${eyeSvg(false)}</button>
+        </div>
+        <button type="button" id="btn-${idx}" class="btn-y sm" style="margin-top:2px;">${c.signUp}</button>
+        ${oauthHtml(c)}
+        <div class="footer-row">${c.hasAcc}<span>${c.loginLink}</span></div>
+        ${legal}`;
+    } else {
+      formHtml = `
+        <div class="sub-heading">${c.resetTitle}</div>
+        <div class="sub-desc">${c.resetDesc}</div>
+        <input class="inp" type="email" placeholder="${c.email}" />
+        <button type="button" id="btn-${idx}" class="btn-y" style="margin-top:4px;">${c.resetBtn}</button>
+        <div class="footer-row" style="margin-top:8px;"><span>${c.backLogin}</span></div>
+        ${legal}`;
+    }
+
+    const el = document.getElementById(p.id);
+    el.innerHTML = `
+      <div class="island"></div>
+      <div class="status-bar"><span>19:03</span><span>5G · 92%</span></div>
+      <div class="brand-mark">${heyBeneMarkSvg()}</div>
+      <button type="button" class="lang-pill" onclick="setLang(ST.lang==='en'?'zh':'en')">${ST.lang === 'zh' ? '中文 ⌄' : 'EN ⌄'}</button>
+      <div class="phone-body">
+        <div class="hero-wrap" style="height:${heroH}px;">
+          <canvas id="${p.cvId}" class="scene-cv" style="height:${heroH}px;" width="${Math.round(332 * dpr)}" height="${Math.round(heroH * dpr)}"></canvas>
+        </div>
+        <div class="form-area${isTight ? ' tight' : ''}">
+          ${formHtml}
+        </div>
+      </div>
+      <div class="home-bar"></div>
+    `;
+
+    const sim = SIMS[idx];
+    const pwInp = document.getElementById(`pw-${idx}`);
+    const eyeBtn = document.getElementById(`eye-${idx}`);
+    const mainBtn = document.getElementById(`btn-${idx}`);
+    if (pwInp && eyeBtn) {
+      pwInp.addEventListener('focus', () => { sim.pwFocused = true; sim.expr = sim.pwVisible ? 'peaceful' : 'shy'; });
+      pwInp.addEventListener('blur', () => { sim.pwFocused = false; sim.expr = 'peaceful'; });
+      eyeBtn.addEventListener('click', () => {
+        sim.pwVisible = !sim.pwVisible;
+        pwInp.type = sim.pwVisible ? 'text' : 'password';
+        eyeBtn.innerHTML = eyeSvg(sim.pwVisible);
+        if (sim.pwFocused) sim.expr = sim.pwVisible ? 'peaceful' : 'shy';
+      });
+    }
+    if (mainBtn) {
+      mainBtn.addEventListener('click', () => { sim.expr = 'happy'; sim.exprTimer = 1.4; });
+    }
+
+    const cv = document.getElementById(p.cvId);
+    cv.addEventListener('click', (e) => {
+      const rect = cv.getBoundingClientRect();
+      const logH = Math.round(heroH * 1.5);
+      const sx = (e.clientX - rect.left) * (498 / rect.width);
+      const sy = (e.clientY - rect.top) * (logH / rect.height);
+      const nodes = getScaledNodes(heroH);
+      let best = -1, bestD = 9999;
+      nodes.forEach((n, ni) => {
+        const d = Math.hypot(sx - 498 * n.fx, sy - logH * n.fy);
+        if (d < n.r * 2.4 && d < bestD) { best = ni; bestD = d; }
+      });
+      if (best >= 0) sim.slots[best].age = 0.0;
+    });
+  });
+}
+
+function setLang(l) {
+  ST.lang = l;
+  document.getElementById('btn-lang-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-lang-zh').classList.toggle('active', l === 'zh');
+  renderAllPhones();
+}
+function setCodeSent(v) {
+  ST.codeSent = v;
+  document.getElementById('btn-sent-on').classList.toggle('active', v);
+  document.getElementById('btn-sent-off').classList.toggle('active', !v);
+  renderAllPhones();
+}
+function setOAuthStyle(s) {
+  ST.oauthStyle = s;
+  document.getElementById('btn-oa-icon').classList.toggle('active', s === 'icons');
+  document.getElementById('btn-oa-pill').classList.toggle('active', s === 'pills');
+  renderAllPhones();
+}
+function toggleLegal() {
+  ST.showLegal = !ST.showLegal;
+  const b = document.getElementById('btn-legal');
+  b.classList.toggle('active', ST.showLegal);
+  b.textContent = ST.showLegal ? '底部协议文案：开' : '底部协议文案：关';
+  renderAllPhones();
+}
+
+function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+function ss(e0, e1, x) { if (e0 === e1) return x >= e1 ? 1 : 0; const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); }
+function sdfCube(px, py, r) { const qx = Math.abs(px) - (1 - r), qy = Math.abs(py) - (1 - r); return Math.hypot(qx > 0 ? qx : 0, qy > 0 ? qy : 0) + Math.min(qx > qy ? qx : qy, 0) - r; }
+
+const CYCLE_ORDER = [2, 3, 0, 1];
+const LIFE = 8.4;
+const W = 498;
+
+function getScaledNodes(heroH) {
+  const k = clamp01((heroH - 165) / (370 - 165));
+  const rScale = 0.72 + 0.28 * k;
+  const yTopL = 0.27 - 0.11 * k;
+  const yTopR = 0.29 - 0.05 * k;
+  const yBotL = 0.76 + 0.07 * k;
+  const yBotR = 0.74 + 0.05 * k;
+  return [
+    { key: 'w07', fx: 0.16, fy: yTopL, r: 33 * rScale, p: 0.3, curve:  1 },
+    { key: 'm01', fx: 0.85, fy: yTopR, r: 29 * rScale, p: 1.7, curve: -1 },
+    { key: 'w01', fx: 0.17, fy: yBotL, r: 33 * rScale, p: 3.1, curve: -1 },
+    { key: 'm02', fx: 0.85, fy: yBotR, r: 30 * rScale, p: 4.6, curve:  1 }
+  ];
+}
+
+function updateSim(sim, dt) {
+  if (sim.exprTimer > 0) { sim.exprTimer -= dt; if (sim.exprTimer <= 0) sim.expr = sim.pwFocused && !sim.pwVisible ? 'shy' : 'peaceful'; }
+  sim.slots.forEach(s => { if (s.age >= 0) { s.age += dt; if (s.age >= LIFE) s.age = -1; } });
+  sim.spawnTimer -= dt;
+  if (sim.spawnTimer <= 0) {
+    sim.slots[CYCLE_ORDER[sim.nextOrderIdx]].age = 0.0;
+    sim.nextOrderIdx = (sim.nextOrderIdx + 1) % CYCLE_ORDER.length;
+    sim.spawnTimer = 4.2;
+  }
+  const nodes = getScaledNodes(sim.heroH);
+  let tx = 0, ty = 0, bestW = 0;
+  if (sim.expr === 'peaceful') {
+    nodes.forEach((n, idx) => {
+      const age = sim.slots[idx].age;
+      if (age >= 0) {
+        const p = age / LIFE;
+        const w = ss(0.02, 0.25, p) * ss(0.78, 0.45, p);
+        if (w > bestW) {
+          bestW = w;
+          const dx = n.fx - 0.50, dy = n.fy - 0.48;
+          const len = Math.hypot(dx, dy) || 1;
+          tx = (dx / len) * 2.6 * w; ty = (dy / len) * 2.2 * w;
+        }
+      }
+    });
+  }
+  const lerp = Math.min(1, dt * 3.5);
+  sim.gazeX += (tx - sim.gazeX) * lerp;
+  sim.gazeY += (ty - sim.gazeY) * lerp;
+}
+
+function drawAvatarDotHalo(ctx, h, ax, ay, avR, act, phase, sp, dotR, k, ydx, ydy, t) {
+  if (act <= 0.015) return;
+  const haloBreath = 1.0 + 0.085 * Math.sin(t * 1.15 + phase);
+  const reach = sp * ((2.9 + 1.0 * k) + (1.1 + 0.4 * k) * act) * haloBreath;
+  const maxR = avR + reach;
+  const gxS = Math.floor((Math.max(dotR, ax - maxR) - W * 0.5) / sp);
+  const gxE = Math.ceil((Math.min(W - dotR, ax + maxR) - W * 0.5) / sp);
+  const gyS = Math.floor((Math.max(dotR, ay - maxR) - h * 0.5) / sp);
+  const gyE = Math.ceil((Math.min(h - dotR, ay + maxR) - h * 0.5) / sp);
+
+  for (let gy = gyS; gy <= gyE; gy++) {
+    const y = h * 0.5 + gy * sp;
+    if (y < 2 || y > h - 2) continue;
+    for (let gx = gxS; gx <= gxE; gx++) {
+      const x = W * 0.5 + gx * sp;
+      if (x < 2 || x > W - 2) continue;
+      const dx = x - ax, dy = y - ay, d = Math.hypot(dx, dy);
+      if (d <= avR * 0.88 || d > maxR) continue;
+      const inner = ss(avR * 0.88, avR * 1.06, d);
+      const normOut = Math.max(0, (d - avR * 0.96) / Math.max(reach, 1));
+      const edge = ss(0, 12, Math.min(x, W - x, y, h - y));
+      const breathGlow = 0.88 + 0.12 * Math.sin(t * 1.15 + phase);
+      const eff = inner * Math.exp(-2.45 * normOut * normOut) * edge * breathGlow * 0.86 * act;
+      if (eff <= 0.018) continue;
+
+      const dirDot = (dx / d) * ydx + (dy / d) * ydy;
+      const tt = ss(0.14, 0.98, 0.5 + 0.5 * dirDot);
+      const hiLift = ss(0.68, 1.0, eff) * 0.30;
+      const yb = clamp01(0.92 * tt * Math.sqrt(tt) * (1 - hiLift * 0.48) + (1 - eff) * 0.20);
+      ctx.fillStyle = `rgba(${Math.round(250 + 3 * yb)},${Math.round(248 - 14 * yb + 6 * hiLift)},${Math.round(220 - 178 * yb + 35 * hiLift)},${Math.min(1, eff * 0.96).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+function drawPlan2Scene(cvId, sim, t) {
+  const cv = document.getElementById(cvId); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const heroH = sim.heroH;
+  const h = Math.round(heroH * 1.5);
+  ctx.setTransform(cv.width / W, 0, 0, cv.height / h, 0, 0);
+  ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, h);
+
+  const k = clamp01((heroH - 165) / (370 - 165));
+  const sp = 4.5 + 0.7 * k;
+  const dotR = sp * 0.278;
+  const half = 30 + 14 * k;
+  const cX = W * 0.50;
+  const cY = h * (0.51 - 0.035 * k);
+  const tilt = sim.expr === 'shy' ? 0.065 : Math.sin(t * 0.40) * 0.015;
+  const cosT = Math.cos(-tilt), sinT = Math.sin(-tilt);
+  const beneBreath = 1.0 + 0.045 * Math.sin(t * 0.85);
+  const yA = t * 0.28 + 0.25 * Math.sin(t * 0.19), ydx = Math.cos(yA), ydy = Math.sin(yA);
+
+  const beneMaxR = half * (2.55 + 0.30 * k);
+  const gxS = Math.floor((Math.max(dotR, cX - beneMaxR) - W * 0.5) / sp);
+  const gxE = Math.ceil((Math.min(W - dotR, cX + beneMaxR) - W * 0.5) / sp);
+  const gyS = Math.floor((Math.max(dotR, cY - beneMaxR) - h * 0.5) / sp);
+  const gyE = Math.ceil((Math.min(h - dotR, cY + beneMaxR) - h * 0.5) / sp);
+
+  for (let gy = gyS; gy <= gyE; gy++) {
+    const y = h * 0.5 + gy * sp;
+    if (y < 2 || y > h - 2) continue;
+    const dyB = y - cY, ny = dyB / half;
+    const edgeY = Math.min(y, h - y);
+    for (let gx = gxS; gx <= gxE; gx++) {
+      const x = W * 0.5 + gx * sp;
+      if (x < 2 || x > W - 2) continue;
+      const dxB = x - cX, nx = dxB / half;
+      const dCube = sdfCube(nx * cosT - ny * sinT, nx * sinT + ny * cosT, 0.50);
+      if (dCube <= 0.02) continue;
+      const rB = Math.hypot(dxB, dyB);
+      if (rB > beneMaxR) continue;
+      const rn = rB / half;
+      const innerBene = ss(0.02, 0.45, dCube);
+      const normOut = Math.max(rn - 1.05 * beneBreath, 0) / ((1.15 + 0.15 * k) * beneBreath);
+      const edge = ss(0, 12, Math.min(x, W - x, edgeY));
+      const eff = innerBene * Math.exp(-2.20 * normOut * normOut) * edge * 0.88;
+      if (eff <= 0.018) continue;
+
+      const dirDot = rB > 0.001 ? (dxB / rB) * ydx + (dyB / rB) * ydy : 1;
+      const tt = ss(0.14, 0.98, 0.5 + 0.5 * dirDot);
+      const hiLift = ss(0.68, 1.0, eff) * 0.30;
+      const yb = clamp01(0.92 * tt * Math.sqrt(tt) * (1 - hiLift * 0.48) + (1 - eff) * 0.22);
+      ctx.fillStyle = `rgba(${Math.round(250 + 3 * yb)},${Math.round(248 - 14 * yb + 6 * hiLift)},${Math.round(220 - 178 * yb + 35 * hiLift)},${Math.min(1, eff * 0.96).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  ctx.save(); ctx.translate(cX, cY); ctx.rotate(tilt);
+  const bw = half * 2.02;
+  ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.roundRect(-bw/2, -bw/2, bw, bw, bw * 0.24); ctx.fill();
+  const sc = bw / 1024, eg = 225.28 * sc, er = 96.23 * sc;
+  const bp = t % 4.5, blink = bp < 0.16 ? Math.sin((bp / 0.16) * Math.PI) : 0;
+  ctx.strokeStyle = '#FCEA30'; ctx.lineWidth = 24.5 * sc; ctx.lineCap = 'round';
+  for (let i = 0; i < 2; i++) {
+    ctx.save(); ctx.translate((i === 0 ? -eg : eg) + sim.gazeX, sim.gazeY);
+    if (sim.expr === 'happy' || sim.expr === 'shy') {
+      ctx.beginPath(); ctx.arc(0, er * 0.35, er * 0.94, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    } else {
+      ctx.scale(1, Math.max(0.08, 1 - blink * 0.92));
+      ctx.beginPath(); ctx.arc(0, 0, er, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  const nodes = getScaledNodes(heroH);
+  nodes.forEach((n, idx) => {
+    const ax = W * n.fx, ay = h * n.fy, rad = n.r;
+    const age = sim.slots[idx].age, p = age >= 0 ? age / LIFE : -1;
+    const avBloom = p >= 0 ? ss(0.20, 0.42, p) * ss(0.88, 0.56, p) : 0;
+    const idleBreath = 0.20 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.15 + n.p));
+    const haloStrength = Math.max(idleBreath, avBloom);
+
+    drawAvatarDotHalo(ctx, h, ax, ay, rad, haloStrength, n.p, sp, dotR, k, ydx, ydy, t);
+
+    const dx = ax - cX, dy = ay - cY, dist = Math.hypot(dx, dy);
+    const ux = dx / dist, uy = dy / dist, pxN = -uy, pyN = ux;
+    const beneEdge = half * (2.28 + 0.24 * k);
+    const avHaloEdge = rad + sp * (3.5 + 1.2 * k);
+    const rawSpan = (dist - avHaloEdge) - beneEdge;
+
+    if (rawSpan > 10 && p >= 0) {
+      const span = rawSpan * 0.90;
+      const midD = (beneEdge + (dist - avHaloEdge)) * 0.5;
+      const startD = midD - span * 0.5;
+      const count = Math.max(4, Math.round(span / (9.4 + 1.2 * k)) + 1);
+      const p0x = cX + ux * startD, p0y = cY + uy * startD;
+      const p2x = cX + ux * (startD + span), p2y = cY + uy * (startD + span);
+      const bend = Math.min(11, span * 0.16) * n.curve;
+      const p1x = (p0x + p2x) * 0.5 + pxN * bend, p1y = (p0y + p2y) * 0.5 + pyN * bend;
+
+      const outHead = -0.20 + ss(0.0, 0.36, p) * 1.45;
+      const outLife = ss(0.0, 0.06, p) * ss(0.46, 0.28, p);
+      const echoHead = p >= 0.44 ? (1.20 - ss(0.46, 0.80, p) * 1.45) : 10;
+      const echoLife = p >= 0.44 ? ss(0.46, 0.54, p) * ss(0.86, 0.72, p) : 0;
+
+      for (let s = 0; s < count; s++) {
+        const u = s / (count - 1), mu = 1 - u;
+        const x = mu * mu * p0x + 2 * mu * u * p1x + u * u * p2x;
+        const y = mu * mu * p0y + 2 * mu * u * p1y + u * u * p2y;
+        let outGlow = 0, echoGlow = 0;
+        if (outLife > 0.01) {
+          const dOut = outHead - u;
+          if (dOut >= -0.18 && dOut <= 0.60) outGlow = (dOut >= 0 ? Math.exp(-Math.pow(dOut / 0.24, 2)) : Math.exp(-Math.pow(dOut / 0.10, 2))) * outLife;
+        }
+        if (echoLife > 0.01) {
+          const dEcho = u - echoHead;
+          if (dEcho >= -0.18 && dEcho <= 0.55) echoGlow = (dEcho >= 0 ? Math.exp(-Math.pow(dEcho / 0.22, 2)) : Math.exp(-Math.pow(dEcho / 0.10, 2))) * echoLife * 0.62;
+        }
+        const total = Math.min(0.95, outGlow + echoGlow);
+        if (total <= 0.025) continue;
+        const isEchoDom = echoGlow > outGlow;
+        ctx.fillStyle = `rgba(252,${isEchoDom ? 250 : Math.round(234 + 16 * outGlow)},${isEchoDom ? 212 : Math.round(48 + 90 * outGlow)},${total.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, rad, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(AVATAR_IMG[n.key], ax - rad, ay - rad, rad * 2, rad * 2);
+    ctx.restore();
+  });
+}
+
+renderAllPhones();
+let lastTs = performance.now(), simTime = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTs) * 0.001);
+  lastTs = now; simTime += dt;
+  PHONES.forEach((p, idx) => {
+    updateSim(SIMS[idx], dt);
+    drawPlan2Scene(p.cvId, SIMS[idx], simTime);
+  });
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
