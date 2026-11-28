@@ -158,8 +158,9 @@
         </p>
       </div>
       <div class="view-tabs">
-        <button id="tab-pinterest" class="view-tab active" onclick="switchView('pinterest')">动效三方案（最新）</button>
-        <button id="tab-dotted" class="view-tab" onclick="switchView('dotted')">基础小点 &amp; 居中标题对比</button>
+        <button id="tab-pinterest" class="view-tab active" onclick="switchView('pinterest')">小点动效三方案</button>
+        <button id="tab-beam" class="view-tab" onclick="switchView('beam')">宽沙漏光束三版</button>
+        <button id="tab-dotted" class="view-tab" onclick="switchView('dotted')">基础小点 &amp; 居中标题</button>
       </div>
     </div>
 
@@ -220,7 +221,69 @@
       </div>
     </div>
 
-    <!-- VIEW 2: Classic Dotted Link & Layout Comparison -->
+    <!-- VIEW 2: Wide Hourglass Dot-Matrix Beam Comparison -->
+    <div id="view-beam" class="hidden">
+      <div class="bar">
+        <div class="grp">
+          <span class="lbl">呼吸节奏</span>
+          <button class="pill" onclick="setSpeedB(0.68, this)">极慢静谧 (~12s)</button>
+          <button class="pill active" onclick="setSpeedB(1.0, this)">舒缓呼吸 (~8.6s)</button>
+          <button class="pill" onclick="setSpeedB(1.4, this)">轻柔 (~6s)</button>
+        </div>
+        <div class="grp">
+          <span class="lbl">点亮方式</span>
+          <button class="pill active" onclick="setCountB(2, this)">错峰双亮</button>
+          <button class="pill" onclick="setCountB(1, this)">单头像轮流</button>
+        </div>
+        <div class="grp slider-wrap">
+          <span class="lbl">光束腰宽</span>
+          <input type="range" min="0.60" max="1.60" step="0.05" value="1.05" oninput="CFG_B.waistScale=parseFloat(this.value);document.getElementById('wv-b').textContent=Math.round(this.value*100)+'%'" />
+          <span id="wv-b" class="val-tag">105%</span>
+        </div>
+        <div class="grp slider-wrap">
+          <span class="lbl">点阵大小</span>
+          <input type="range" min="0.75" max="1.30" step="0.05" value="1.0" oninput="CFG_B.dotScale=parseFloat(this.value);document.getElementById('dv-b').textContent=Math.round(this.value*100)+'%'" />
+          <span id="dv-b" class="val-tag">100%</span>
+        </div>
+        <div class="grp">
+          <button class="pill active" onclick="toggleGazeB(this)">眼神跟随：开</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="col">
+          <div class="col-hdr">
+            <div class="col-title">光束版 1 · 细腻小点 + 宽沙漏光束 <span class="badge">轻半调 · 推荐</span></div>
+          </div>
+          <div class="phone-frame" id="phone-b1"></div>
+          <div class="note">
+            <strong>小点阵（<code>sp=5.2</code>）+ 无缝沙漏宽光束：</strong>保留之前两头宽、中间收窄并与两边光晕无缝融合的光束形态，同时圆点大小控制在精致小颗粒，头像本体静止仅背景光晕呼吸。
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="col-hdr">
+            <div class="col-title">光束版 2 · 原版等大小点 + 宽沙漏光束 <span class="badge subtle">纯透明度羽化</span></div>
+          </div>
+          <div class="phone-frame" id="phone-b2"></div>
+          <div class="note">
+            <strong>等大纤细小点（<code>sp=5.2, r=1.43</code>）宽光束：</strong>全画布圆点保持等大，通过平滑透明度明暗流动形成“亮起 → 唤醒头像 → 消散”的柔和沙漏光桥。
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="col-hdr">
+            <div class="col-title">光束版 3 · 21st.dev 大颗粒半调光束 <span class="badge subtle">原大颗粒参照</span></div>
+          </div>
+          <div class="phone-frame" id="phone-b3"></div>
+          <div class="note">
+            <strong>保留原 21st.dev 大颗粒半调宽光束（<code>sp=8.4</code>）：</strong>光越亮圆点越饱满，方便与左侧两版细腻小点阵光束以及单排小点连线同屏对比取舍。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Classic Dotted Link & Layout Comparison -->
     <div id="view-dotted" class="hidden">
       <div class="bar">
         <div class="grp">
@@ -309,8 +372,10 @@ let currentView = 'pinterest';
 function switchView(v) {
   currentView = v;
   document.getElementById('view-pinterest').classList.toggle('hidden', v !== 'pinterest');
+  document.getElementById('view-beam').classList.toggle('hidden', v !== 'beam');
   document.getElementById('view-dotted').classList.toggle('hidden', v !== 'dotted');
   document.getElementById('tab-pinterest').classList.toggle('active', v === 'pinterest');
+  document.getElementById('tab-beam').classList.toggle('active', v === 'beam');
   document.getElementById('tab-dotted').classList.toggle('active', v === 'dotted');
 }
 
@@ -346,6 +411,11 @@ const STYLES_P = [
   { id: 'phone-p2', cvId: 'cv-p2', mode: 'arc-echo', compact: false },
   { id: 'phone-p3', cvId: 'cv-p3', mode: 'glyph-ripple', compact: false }
 ];
+const STYLES_B = [
+  { id: 'phone-b1', cvId: 'cv-b1', mode: 'small-halftone', compact: false },
+  { id: 'phone-b2', cvId: 'cv-b2', mode: 'original-eq', compact: false },
+  { id: 'phone-b3', cvId: 'cv-b3', mode: 'classic-21st', compact: false }
+];
 const STYLES_D = [
   { id: 'phone-d1', cvId: 'cv-d1', mode: 'classic-dotted', compact: false },
   { id: 'phone-d2', cvId: 'cv-d2', mode: 'fine-dotted', compact: false },
@@ -353,6 +423,7 @@ const STYLES_D = [
 ];
 
 const CFG_P = { speed: 1.0, count: 2, dotScale: 1.0, gaze: true };
+const CFG_B = { speed: 1.0, count: 2, waistScale: 1.05, dotScale: 1.0, gaze: true };
 const CFG_D = { animStyle: 'ephemeral', linkDensity: 'normal', pathTrim: 0.90, count: 2, haloDotScale: 1.0, gridSnap: false, gaze: true };
 
 function makeSim() {
@@ -364,6 +435,7 @@ function makeSim() {
   };
 }
 const SIMS_P = STYLES_P.map(makeSim);
+const SIMS_B = STYLES_B.map(makeSim);
 const SIMS_D = STYLES_D.map(makeSim);
 
 function mountPhoneGroup(styles, sims, prefix) {
@@ -440,6 +512,17 @@ function setCountP(c, el) {
 }
 function toggleGazeP(el) { CFG_P.gaze = !CFG_P.gaze; el.classList.toggle('active', CFG_P.gaze); el.textContent = CFG_P.gaze ? '眼神跟随：开' : '眼神跟随：关'; }
 
+function setSpeedB(s, el) { CFG_B.speed = s; mark(el); }
+function setCountB(c, el) {
+  CFG_B.count = c; mark(el);
+  SIMS_B.forEach(sim => {
+    sim.slots.forEach(s => { s.age = -1; });
+    sim.slots[2].age = 0.4; if (c === 2) sim.slots[3].age = 3.8;
+    sim.spawnTimer = c === 2 ? 2.6 : 6.4; sim.nextOrderIdx = c === 2 ? 2 : 1;
+  });
+}
+function toggleGazeB(el) { CFG_B.gaze = !CFG_B.gaze; el.classList.toggle('active', CFG_B.gaze); el.textContent = CFG_B.gaze ? '眼神跟随：开' : '眼神跟随：关'; }
+
 function setAnimStyleD(s, el) { CFG_D.animStyle = s; mark(el); }
 function setLinkDensityD(d, el) { CFG_D.linkDensity = d; mark(el); }
 function setCountD(c, el) {
@@ -455,6 +538,7 @@ function toggleGazeD(el) { CFG_D.gaze = !CFG_D.gaze; el.classList.toggle('active
 
 function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
 function ss(e0, e1, x) { if (e0 === e1) return x >= e1 ? 1 : 0; const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); }
+function smax(a, b, k) { const hh = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + hh * hh * k * 0.25; }
 function sdfCube(px, py, r) { const qx = Math.abs(px) - (1 - r), qy = Math.abs(py) - (1 - r); return Math.hypot(qx > 0 ? qx : 0, qy > 0 ? qy : 0) + Math.min(qx > qy ? qx : qy, 0) - r; }
 
 function updateSimGeneric(sim, nodes, dt, speed, count, gazeOn, waveMode, t) {
@@ -791,7 +875,207 @@ function drawDottedScene(v, sim, t) {
   });
 }
 
+function drawBeamScene(v, sim, t) {
+  const cv = document.getElementById(v.cvId); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(cv.width / W, 0, 0, cv.height / H_STD, 0, 0);
+  ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H_STD);
+
+  const is21st = v.mode === 'classic-21st';
+  const isEq = v.mode === 'original-eq';
+  const sp = is21st ? 8.4 : 5.2;
+  const maxDotR = sp * (is21st ? 0.435 : (isEq ? 0.275 : 0.305)) * CFG_B.dotScale;
+  const half = 44;
+  const cX = W * 0.50, cY = H_STD * 0.475;
+  const tilt = sim.expr === 'shy' ? 0.065 : Math.sin(t * 0.40) * 0.015;
+  const cosT = Math.cos(-tilt), sinT = Math.sin(-tilt);
+  const beneBreath = 1.0 + 0.045 * Math.sin(t * 0.85);
+  const yA = t * 0.28 + 0.25 * Math.sin(t * 0.19), ydx = Math.cos(yA), ydy = Math.sin(yA);
+
+  const avs = NODES_STD.map((n, idx) => {
+    const age = sim.slots[idx].age;
+    const p = age >= 0 ? age / LIFE : -1;
+    const ax = W * n.fx, ay = H_STD * n.fy, rad = n.r; // Still avatar!
+    const vx = ax - cX, vy = ay - cY, dist = Math.hypot(vx, vy);
+    const ux = vx / dist, uy = vy / dist;
+    const startS = half * 0.95, endS = dist, span = Math.max(endS - startS, 20);
+    const distShift = clamp01((span - 135) / 140) * 0.05;
+    const avBloom = p >= 0 ? ss(0.15 + distShift, 0.42 + distShift, p) * ss(0.98, 0.66, p) : 0;
+    const idleBreath = 0.20 + 0.12 * (0.5 + 0.5 * Math.sin(t * 1.15 + n.p));
+    const avHalo = Math.max(idleBreath, avBloom);
+    const haloBreath = 1.0 + 0.075 * Math.sin(t * 1.15 + n.p);
+    const haloReach = (28 + 9 * avHalo) * haloBreath;
+    const bPad = Math.max(60, rad + haloReach + 8);
+    return {
+      key: n.key, ax, ay, rad, dist, ux, uy, px: -uy, py: ux,
+      startS, endS, span, p, avHalo, avBloom, haloReach, distShift,
+      minX: Math.min(cX - 62, ax - bPad), maxX: Math.max(cX + 62, ax + bPad),
+      minY: Math.min(cY - 62, ay - bPad), maxY: Math.max(cY + 62, ay + bPad)
+    };
+  });
+
+  const wMidBase = (is21st ? 11.8 : 9.6) * CFG_B.waistScale;
+  const wBeneBase = 54, wAvBase = 43, flarePow = 2.20;
+  const beneOuterR2 = (half * 3.18) * (half * 3.18);
+
+  const gxS = Math.floor((maxDotR - W * 0.5) / sp) - 1;
+  const gxE = Math.ceil((W - maxDotR - W * 0.5) / sp) + 1;
+  const gyS = Math.floor((maxDotR - H_STD * 0.5) / sp) - 1;
+  const gyE = Math.ceil((H_STD - maxDotR - H_STD * 0.5) / sp) + 1;
+
+  for (let gy = gyS; gy <= gyE; gy++) {
+    const y = H_STD * 0.5 + gy * sp;
+    if (y < 2 || y > H_STD - 2) continue;
+    const dyB = y - cY, dyB2 = dyB * dyB, ny = dyB / half;
+    const edgeY = Math.min(y, H_STD - y);
+
+    for (let gx = gxS; gx <= gxE; gx++) {
+      const x = W * 0.5 + gx * sp;
+      if (x < 2 || x > W - 2) continue;
+      const dxB = x - cX, rB2 = dxB * dxB + dyB2;
+
+      let nearAny = rB2 <= beneOuterR2;
+      if (!nearAny) {
+        for (let k = 0; k < 4; k++) {
+          const a = avs[k];
+          if (a.p >= 0) {
+            if (x >= a.minX && x <= a.maxX && y >= a.minY && y <= a.maxY) { nearAny = true; break; }
+          } else {
+            const dxA = x - a.ax, dyA = y - a.ay, rLim = a.rad + a.haloReach;
+            if (dxA * dxA + dyA * dyA <= rLim * rLim) { nearAny = true; break; }
+          }
+        }
+        if (!nearAny) continue;
+      }
+
+      const nx = dxB / half;
+      const dCube = sdfCube(nx * cosT - ny * sinT, nx * sinT + ny * cosT, 0.50);
+      if (dCube <= 0.02) continue;
+      const innerBene = ss(0.02, 0.45, dCube);
+      const rB = Math.sqrt(rB2), rn = rB / half;
+      const edgeMin = Math.min(x, W - x, edgeY);
+
+      let field = 0;
+      if (rB2 <= beneOuterR2) {
+        const normOut = Math.max(rn - 1.06 * beneBreath, 0) / (1.36 * beneBreath);
+        field = innerBene * Math.exp(-2.10 * normOut * normOut) * (is21st ? 0.96 : 0.90);
+      }
+
+      const dirDot = rB > 0.001 ? (dxB / rB) * ydx + (dyB / rB) * ydy : 1;
+      const tt = ss(0.14, 0.98, 0.5 + 0.5 * dirDot);
+      let yellowBias = 0.92 * tt * Math.sqrt(tt);
+
+      let insideAv = false;
+      for (let i = 0; i < 4; i++) {
+        const av = avs[i], dxA = x - av.ax, dyA = y - av.ay, dA2 = dxA * dxA + dyA * dyA;
+        if (dA2 < (av.rad * 0.92) * (av.rad * 0.92)) { insideAv = true; break; }
+        const dA = Math.sqrt(dA2);
+        const innerAv = ss(av.rad * 0.90, av.rad * 1.05, dA);
+
+        if (av.avHalo > 0.008 && dA < av.rad + av.haloReach) {
+          const normA = Math.max(0, (dA - av.rad * 0.94) / av.haloReach);
+          let wrap = 1.0;
+          if (av.p >= 0 && av.avBloom > 0.05) {
+            const cosFace = ((-av.ux) * dxA + (-av.uy) * dyA) / Math.max(dA, 1);
+            const ang = Math.acos(Math.max(-1, Math.min(1, cosFace)));
+            const wAct = ss(0.15 + av.distShift + (ang / Math.PI) * 0.20, 0.33 + av.distShift + (ang / Math.PI) * 0.20, av.p);
+            wrap = Math.max(0.32, wAct);
+          }
+          const avF = innerAv * Math.exp(-2.35 * normA * normA) * (is21st ? 0.92 : 0.88) * av.avHalo * wrap;
+          if (avF > 0.01) {
+            field = Math.min(1.0, smax(field, avF, 0.19));
+            const ttA = ss(0.14, 0.98, 0.5 + 0.5 * ((dxA / dA) * ydx + (dyA / dA) * ydy));
+            const avY = 0.90 * ttA * Math.sqrt(ttA);
+            const wA = ss(0.02, 0.35, avF);
+            yellowBias = yellowBias * (1 - wA) + avY * wA;
+          }
+        }
+
+        if (av.p < 0) continue;
+        const sProj = dxB * av.ux + dyB * av.uy;
+        if (sProj < av.startS || sProj > av.endS) continue;
+        const tPerp = Math.abs(dxB * av.px + dyB * av.py);
+        if (tPerp > wBeneBase * 1.9) continue;
+
+        const u = clamp01((sProj - av.startS) / av.span);
+        const uWaist = 0.56;
+        const dWaist = u < uWaist ? (uWaist - u) / uWaist : (u - uWaist) / (1 - uWaist);
+        const halfW = wMidBase + ((u < uWaist ? wBeneBase : wAvBase) - wMidBase) * Math.pow(dWaist, flarePow);
+        const normT = tPerp / Math.max(halfW, 0.9);
+        if (normT > 2.2) continue;
+
+        const frontPos = -0.15 + ss(0.0, 0.40, av.p) * 1.35;
+        const tailPos  = -0.22 + ss(0.30, 0.78, av.p) * 1.44;
+        const crest = Math.exp(-Math.pow((u - (frontPos - 0.14)) / 0.24, 2)) * ss(0.58, 0.26, av.p);
+        const lifeEnv = ss(frontPos + 0.14, frontPos - 0.14, u) * ss(tailPos - 0.18, tailPos + 0.18, u) * (0.76 + 0.30 * crest);
+        if (lifeEnv <= 0.01) continue;
+
+        const beamF = (Math.exp(-1.88 * normT * normT) + 0.18 * Math.exp(-6.0 * normT * normT))
+          * innerBene * innerAv * ss(0.0, 0.16, u) * (is21st ? 0.88 : 0.86) * lifeEnv;
+
+        if (beamF > 0.01) {
+          field = Math.min(1.0, smax(field, beamF, 0.21));
+          const beamY = clamp01(0.55 + 0.45 * crest);
+          const wB = ss(0.02, 0.42, beamF) * ss(0.06, 0.28, u);
+          yellowBias = yellowBias * (1 - wB) + Math.max(yellowBias, beamY) * wB;
+        }
+      }
+
+      if (insideAv || field <= 0.018) continue;
+      const eff = field * ss(0, 14, edgeMin);
+      if (eff <= 0.018) continue;
+
+      const hiLift = ss(0.68, 1.0, eff) * 0.32;
+      const yb = clamp01(yellowBias * (1.0 - hiLift * 0.50) + (1 - eff) * 0.22);
+      const rBase = 250 + 3 * yb, gBase = 248 - 14 * yb + 6 * hiLift, bBase = 220 - 178 * yb + 35 * hiLift;
+
+      if (is21st) {
+        const dotR = maxDotR * Math.pow(eff, 0.72);
+        if (dotR < 0.45) continue;
+        const lum = 0.20 + 0.80 * Math.pow(eff, 0.62);
+        ctx.fillStyle = `rgb(${Math.min(255, Math.round(rBase * lum))},${Math.min(255, Math.round(gBase * lum))},${Math.min(255, Math.round(bBase * lum))})`;
+        ctx.beginPath(); ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fill();
+      } else if (isEq) {
+        ctx.fillStyle = `rgba(${Math.round(rBase)},${Math.round(gBase)},${Math.round(bBase)},${Math.min(1, eff * 0.96).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, maxDotR, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const dotR = maxDotR * (0.30 + 0.70 * Math.pow(eff, 0.62));
+        if (dotR < 0.32) continue;
+        ctx.fillStyle = `rgba(${Math.round(rBase)},${Math.round(gBase)},${Math.round(bBase)},${Math.min(1, Math.pow(eff, 0.78) * 1.06).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  // Bene black rounded cube + eyes
+  ctx.save(); ctx.translate(cX, cY); ctx.rotate(tilt);
+  const bw = half * 2.02;
+  ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.roundRect(-bw/2, -bw/2, bw, bw, bw * 0.24); ctx.fill();
+  const sc = bw / 1024, eg = 225.28 * sc, er = 96.23 * sc;
+  const bp = t % 4.5, blink = bp < 0.16 ? Math.sin((bp / 0.16) * Math.PI) : 0;
+  ctx.strokeStyle = '#FCEA30'; ctx.lineWidth = 24.5 * sc; ctx.lineCap = 'round';
+  for (let i = 0; i < 2; i++) {
+    ctx.save(); ctx.translate((i === 0 ? -eg : eg) + sim.gazeX, sim.gazeY);
+    if (sim.expr === 'happy' || sim.expr === 'shy') {
+      ctx.beginPath(); ctx.arc(0, er * 0.35, er * 0.94, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    } else {
+      ctx.scale(1, Math.max(0.08, 1 - blink * 0.92));
+      ctx.beginPath(); ctx.arc(0, 0, er, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // Completely still avatars
+  avs.forEach(av => {
+    ctx.save(); ctx.beginPath(); ctx.arc(av.ax, av.ay, av.rad, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(AVATAR_IMG[av.key], av.ax - av.rad, av.ay - av.rad, av.rad * 2, av.rad * 2);
+    ctx.restore();
+  });
+}
+
 mountPhoneGroup(STYLES_P, SIMS_P, 'p');
+mountPhoneGroup(STYLES_B, SIMS_B, 'b');
 mountPhoneGroup(STYLES_D, SIMS_D, 'd');
 
 let lastTs = performance.now(), simTime = 0;
@@ -802,6 +1086,11 @@ function loop(now) {
     STYLES_P.forEach((v, idx) => {
       updateSimGeneric(SIMS_P[idx], NODES_STD, dt, CFG_P.speed, CFG_P.count, CFG_P.gaze, false, simTime);
       drawPinterestScene(v, SIMS_P[idx], simTime);
+    });
+  } else if (currentView === 'beam') {
+    STYLES_B.forEach((v, idx) => {
+      updateSimGeneric(SIMS_B[idx], NODES_STD, dt, CFG_B.speed, CFG_B.count, CFG_B.gaze, false, simTime);
+      drawBeamScene(v, SIMS_B[idx], simTime);
     });
   } else {
     STYLES_D.forEach((v, idx) => {
